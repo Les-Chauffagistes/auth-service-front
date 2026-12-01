@@ -1,7 +1,14 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      secrets:
+        - npmrc
     ports:
       - 3005:3000
     env_file:
       - .env
+
+secrets:
+  npmrc:
+    file: ~/.npmrc
