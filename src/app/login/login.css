@@ -44,107 +44,187 @@
     font-size: 0.95rem;
 }
 
-.login-methods {
-    display: flex;
-    gap: 16px;
+.auth-card {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 720px;
-}
-
-.login-method {
-    flex: 1;
+    max-width: 420px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 28px 20px;
+    gap: 20px;
+    padding: 28px;
     border-radius: 16px;
     border: 1px solid var(--card-outline-color);
     background-color: var(--card-background-color);
-    cursor: pointer;
-    transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+/* Onglets Connexion / Inscription */
+.auth-tabs {
     position: relative;
-    text-align: center;
-}
-
-.login-method:hover {
-    border-color: var(--orange);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--orange) 12%, transparent);
-}
-
-.login-method.disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.login-method.disabled:hover {
-    border-color: var(--card-outline-color);
-    transform: none;
-    box-shadow: none;
-}
-
-.login-method-icon {
-    width: 48px;
-    height: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
     border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    background: color-mix(in srgb, var(--orange) 12%, transparent);
-    color: var(--orange);
-    flex-shrink: 0;
+    background-color: var(--input-background-color);
 }
 
-.login-method-icon svg {
-    width: 24px;
-    height: 24px;
-    fill: currentColor;
+.auth-tab-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 9px;
+    background-color: var(--orange);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--orange) 35%, transparent);
+    transition: transform 0.35s cubic-bezier(0.34, 1, 0.64, 1);
 }
 
-.login-method h3 {
-    font-size: 1rem;
+.auth-tabs[data-mode="register"] .auth-tab-indicator {
+    transform: translateX(100%);
+}
+
+.auth-tab {
+    position: relative;
+    z-index: 1;
+    padding: 9px;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
     font-weight: 700;
-}
-
-.login-method p {
-    font-size: 0.8rem;
     color: var(--secondary-white-text-color);
-    line-height: 1.4;
-    margin: 0;
+    transition: color 0.25s ease;
 }
 
-/* Credentials form */
-.login-method.expanded {
-    cursor: default;
-    border-color: var(--orange);
+.auth-tab:hover {
+    color: var(--foreground);
 }
 
-.login-method.expanded:hover {
-    transform: none;
-    box-shadow: none;
+.auth-tab.active {
+    color: #fff;
 }
 
-.credentials-form {
+.auth-tab:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+    border-radius: 9px;
+}
+
+/* Repli animé */
+.collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s ease, opacity 0.25s ease;
+}
+
+.collapse.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.collapse-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.auth-lightning-block,
+.auth-confirm {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.auth-confirm {
+    padding-top: 12px;
+}
+
+.auth-confirm .auth-hint {
+    margin: -4px 0 0;
+}
+
+.login-header-text {
+    animation: formReveal 0.3s ease both;
+}
+
+/* Providers externes */
+.auth-providers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-provider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--input-border-color);
+    background-color: var(--input-background-color);
+    color: var(--foreground);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease;
+}
+
+.auth-provider svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--orange);
+}
+
+.auth-provider:hover:not(:disabled),
+.auth-provider.active {
+    border-color: var(--orange);
+}
+
+.auth-provider:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.auth-lightning {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     animation: formReveal 0.3s ease forwards;
 }
 
-@keyframes formReveal {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.auth-separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--secondary-white-text-color);
+    font-size: 0.8rem;
+}
+
+.auth-separator::before,
+.auth-separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--card-outline-color);
+}
+
+/* Formulaire identifiant */
+.credentials-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.credentials-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--secondary-white-text-color);
 }
 
 .credentials-form input {
@@ -164,9 +244,9 @@
     border-color: var(--orange);
 }
 
-.credentials-form input::placeholder {
-    color: var(--secondary-white-text-color);
-    font-weight: 400;
+.credentials-form input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
 .credentials-form button {
@@ -180,6 +260,12 @@
     cursor: not-allowed;
 }
 
+.auth-hint {
+    font-size: 0.75rem;
+    color: var(--secondary-white-text-color);
+    margin: -4px 0 0;
+}
+
 .credentials-error {
     color: #e04040;
     font-size: 0.8rem;
@@ -188,11 +274,44 @@
     animation: formReveal 0.2s ease forwards;
 }
 
-.login-divider {
-    display: none;
+.auth-switch {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--secondary-white-text-color);
 }
 
-/* Mobile */
+.auth-switch button {
+    background: none;
+    border: none;
+    font: inherit;
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.auth-switch button:hover {
+    text-decoration: underline;
+}
+
+@keyframes formReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-tab-indicator,
+    .collapse,
+    .login-header-text {
+        transition: none;
+        animation: none;
+    }
+}
+
 @media (max-width: 700px) {
     .login-header {
         margin-bottom: 30px;
@@ -202,35 +321,7 @@
         font-size: 1.5rem;
     }
 
-    .login-methods {
-        flex-direction: column;
-        max-width: 360px;
-    }
-
-    .login-method {
-        flex-direction: row;
-        padding: 18px 20px;
-        text-align: left;
-        gap: 16px;
-    }
-
-    .login-method.expanded {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .login-method p {
-        display: none;
-    }
-
-    .login-method.expanded p {
-        display: none;
-    }
-
-    .login-divider {
-        display: block;
-        color: var(--secondary-white-text-color);
-        font-size: 0.8rem;
-        text-align: center;
+    .auth-card {
+        padding: 22px 18px;
     }
 }
