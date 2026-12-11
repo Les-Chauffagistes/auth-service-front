@@ -313,8 +313,13 @@
 }
 
 @media (max-width: 700px) {
+    .login-container {
+        justify-content: flex-start;
+        padding: calc(24px + env(safe-area-inset-top)) 16px 32px;
+    }
+
     .login-header {
-        margin-bottom: 30px;
+        margin-bottom: 24px;
     }
 
     .login-header h1 {
