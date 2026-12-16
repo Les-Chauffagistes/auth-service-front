@@ -5,6 +5,7 @@ import styles from "./page.module.css";
 import { components } from "@chauffagistes/cmn";
 import { getMe, logOut } from "./api";
 import LinkWithSearchParams from "./components/LinkWithSearchParams";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 function HomeContent() {
@@ -51,6 +52,9 @@ function HomeContent() {
               <LinkWithSearchParams
                   href={{ pathname: "/login", query: { flow: "link" } }}
               >Lier un compte</LinkWithSearchParams>
+            </button>
+            <button className={"secondary"}>
+              <Link href="/devices">Mes appareils</Link>
             </button>
             <button className={"tertiary"} onClick={async () => logOut().then(() => {
               setUser(null);
