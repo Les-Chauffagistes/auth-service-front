@@ -12,7 +12,7 @@ export default function Footer() {
             <div className={styles.inner}>
                 <div className={styles.brand}>
                     <Link href="/pool">
-                        <Image src="/brand-icon.png" width={32} height={32} alt="Chauffagistes" style={{ borderRadius: "50%" }} />
+                        <Image src="/brand-icon-round.png" width={32} height={32} alt="Chauffagistes" style={{ borderRadius: "50%" }} />
                         <h3>Chauffagistes Pool</h3>
                     </Link>
                     <p>

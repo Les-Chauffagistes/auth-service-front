@@ -40,7 +40,7 @@ export default function Navbar() {
                 marginRight: 8,
             }}>
                 <Image
-                    src="/brand-icon.png"
+                    src="/brand-icon-round.png"
                     width={28}
                     height={28}
                     alt="Chauffagistes"
