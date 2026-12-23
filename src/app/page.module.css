@@ -3,8 +3,6 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
   background-color: var(--background);
 }
 
@@ -12,121 +10,161 @@
   display: flex;
   flex: 1;
   width: 100%;
-  max-width: 800px;
+  max-width: 900px;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  padding: 120px 60px;
-  gap: 40px;
+  padding: 90px 20px;
+  gap: 16px;
+}
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--card-outline-color);
+  border-radius: 16px;
+  background-color: var(--card-background-color);
 }
 
 .redirectCard {
-  width: 100%;
-  max-width: 420px;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--button-secondary-border);
-  border-radius: 12px;
-  background-color: color-mix(in srgb, var(--background) 94%, var(--orange) 6%);
+  border-color: var(--orange);
 }
 
-.redirectText {
-  margin: 0;
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--orange);
+  color: var(--background);
+  font-size: 1.7rem;
+  font-weight: 900;
+}
+
+.who {
+  min-width: 0;
+}
+
+.who h1 {
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cardHead h2 {
+  font-size: 1rem;
+}
+
+.list {
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  padding: 14px 0;
+  border-top: 1px solid var(--card-outline-color);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.muted {
   color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.error {
+  color: var(--danger-color);
+  font-size: 0.85rem;
+}
+
+.tip {
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 3px solid var(--orange);
+  font-size: 0.85rem;
   line-height: 1.4;
 }
 
-.intro {
+.linked {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.action {
+  padding: 7px 14px;
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  color: var(--orange);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.action:hover {
+  background-color: var(--orange);
+  color: var(--background);
+}
+
+.textLink {
+  border: unset;
+  background: unset;
+  color: var(--orange);
+  font: inherit;
+  font-weight: 700;
+}
+
+.textLink:hover {
+  text-decoration: underline;
+}
+
+.center {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-main);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-muted);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-main);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  gap: 24px;
+  text-align: center;
 }
 
-a.main {
-  background: var(--text-main);
-  color: var(--background);
-  gap: 8px;
-}
-
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.main:hover {
-    background: var(--button-main-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.logout {
+  align-self: center;
+  margin-top: 8px;
 }

@@ -1,0 +1,106 @@
+.container {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 32px 28px;
+    border-radius: 16px;
+    border: 1px solid var(--card-outline-color);
+    background-color: var(--card-background-color);
+    text-align: center;
+}
+
+.card h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.muted {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.muted strong {
+    color: var(--orange);
+}
+
+.sectionTitle {
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.scopes {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.scopes li {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--input-border-color);
+    background-color: var(--input-background-color);
+    text-align: left;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.actions button {
+    flex: 1;
+    min-height: 48px;
+    font-size: 1rem;
+}
+
+.actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    color: var(--danger-color);
+    line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+    .container {
+        align-items: flex-start;
+        padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+        padding: 24px 18px;
+    }
+
+    .card h1 {
+        font-size: 1.3rem;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+    }
+}
+
+/* Mode embedded (?display=embedded) : même disposition que sur petit écran, quelle que soit la largeur. */
+.container[data-display="embedded"] {
+    align-items: flex-start;
+    padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+}

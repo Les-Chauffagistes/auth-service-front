@@ -8,6 +8,7 @@ import LightningQrCode from "../components/LightningQrCode";
 import { getLNChallenge, getMe, getProviders, LinkedProviders } from "../api";
 import { components } from "@chauffagistes/cmn";
 import { config } from "@/lib/config";
+import { isEmbedded } from "@/lib/oauth";
 
 export type AuthMode = "login" | "register";
 
@@ -83,6 +84,8 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
 
     const searchParams = useSearchParams();
     const redirect = searchParams.get("redirect") || config.BASE_URL;
+    // Affichée dans une session d'authentification de l'app (demandé via ?display=embedded).
+    const embedded = isEmbedded(searchParams);
     // Le flow "link" (ajout d'une méthode à un compte existant) n'a de sens que sur la page de connexion.
     const isLinkFlow = !isRegister && searchParams.get("flow") === "link";
     const linkUnavailable = isLinkFlow && currentUser === null;
@@ -173,13 +176,18 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
     let subtitle = <>Connectez-vous à votre compte <span>Chauffagistes</span></>;
     if (isRegister) subtitle = <>Rejoignez <span>Chauffagistes</span> en quelques secondes</>;
     if (isLinkFlow) subtitle = <>Liez une nouvelle méthode à votre compte</>;
+    if (embedded && !isLinkFlow) {
+        subtitle = isRegister
+            ? <>Créez votre compte <span>Chauffagistes</span> pour continuer</>
+            : <>Connectez-vous avec votre compte <span>Chauffagistes</span> pour continuer</>;
+    }
 
     let submitLabel = isRegister ? "Créer mon compte" : "Se connecter";
     if (isLinkFlow) submitLabel = "Lier l'identifiant";
     if (loading) submitLabel = isRegister ? "Création..." : "Connexion...";
 
     return (
-        <div className="login-container">
+        <div className="login-container" data-display={embedded ? "embedded" : undefined}>
             <div className="login-header">
                 <Image src="/brand-icon-dark.png" alt="Logo" width={50} height={50} quality={75} />
                 <div key={mode} className="login-header-text">
@@ -187,7 +195,7 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
                     <p>{subtitle}</p>
                 </div>
                 {linkUnavailable && (
-                    <p className="credentials-error">Vous devez être connecté pour lier une méthode.</p>
+                    <p className="credentials-error" role="alert">Vous devez être connecté pour lier une méthode.</p>
                 )}
             </div>
 
@@ -261,7 +269,7 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
                                         }}
                                         onSignupDisabled={() => setLnError(LIGHTNING_SIGNUP_DISABLED_MESSAGE)}
                                     />
-                                    {lnError && <p className="credentials-error">{lnError}</p>}
+                                    {lnError && <p className="credentials-error" role="alert">{lnError}</p>}
                                 </div>
                             )}
                         </div>
@@ -279,6 +287,7 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
                             id="username"
                             name="username"
                             autoComplete="username"
+                            enterKeyHint="next"
                             autoCapitalize="none"
                             autoCorrect="off"
                             spellCheck={false}
@@ -286,6 +295,8 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
                             onChange={e => setUsername(e.target.value)}
                             minLength={3}
                             maxLength={30}
+                            aria-invalid={error ? true : undefined}
+                            aria-describedby={error ? "auth-error" : undefined}
                             disabled={credentialsDisabled}
                             required
                         />
@@ -299,12 +310,15 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
                             type="password"
                             id="password"
                             name="password"
+                            enterKeyHint={isRegister ? "next" : "go"}
                             autoComplete={isRegister ? "new-password" : "current-password"}
                             // indice Safari pour le mot de passe fort généré
                             {...(isRegister ? { passwordrules: "minlength: 8; required: lower; required: upper; required: digit;" } : {})}
                             value={password}
                             onChange={e => setPassword(e.target.value)}
                             minLength={8}
+                            aria-invalid={error ? true : undefined}
+                            aria-describedby={[isRegister ? "password-hint" : null, error ? "auth-error" : null].filter(Boolean).join(" ") || undefined}
                             disabled={credentialsDisabled}
                             required
                         />
@@ -315,18 +329,22 @@ function AuthPageContent({ initialMode }: Readonly<{ initialMode: AuthMode }>) {
                                 Confirmer le mot de passe
                                 <input
                                     type="password"
+                                    id="confirm-password"
+                                    enterKeyHint="go"
                                     name="confirm-password"
                                     autoComplete="new-password"
                                     value={confirmPassword}
                                     onChange={e => setConfirmPassword(e.target.value)}
                                     minLength={8}
+                                    aria-invalid={error ? true : undefined}
+                                    aria-describedby={error ? "auth-error" : undefined}
                                     required
                                 />
                             </label>
-                            <p className="auth-hint">8 caractères minimum.</p>
+                            <p id="password-hint" className="auth-hint">8 caractères minimum.</p>
                         </div>
                     </Collapse>
-                    {error && <p className="credentials-error">{error}</p>}
+                    {error && <p id="auth-error" className="credentials-error" role="alert">{error}</p>}
                     <button type="submit" className="primary" disabled={loading || credentialsDisabled}>
                         {linkedProviders?.credentials
                             ? `Déjà lié (${linkedProviders.username ?? "identifiant"})`
