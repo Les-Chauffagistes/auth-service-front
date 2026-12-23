@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import styles from "./consent.module.css";
 import { logOut } from "../api";
 import { oauthApi } from "@/lib/oauthClient";
-import { createSingleFlight, loginUrl, type ApiErrorKind, type ConsentInfo } from "@/lib/oauth";
+import { createSingleFlight, isEmbedded, loginUrl, type ApiErrorKind, type ConsentInfo } from "@/lib/oauth";
 
 type State =
     | { status: "loading" }
@@ -25,13 +25,14 @@ const ERROR_MESSAGES: Record<ApiErrorKind, string> = {
 function ConsentContent() {
     const searchParams = useSearchParams();
     const request = searchParams.get("request");
+    const embedded = isEmbedded(searchParams);
     const [state, setState] = useState<State>({ status: "loading" });
     const [submitting, setSubmitting] = useState<"approve" | "deny" | null>(null);
     const singleFlight = useRef(createSingleFlight()).current;
 
     const goToLogin = useCallback(() => {
-        window.location.href = loginUrl(window.location.href);
-    }, []);
+        window.location.href = loginUrl(window.location.href, { embedded });
+    }, [embedded]);
 
     const load = useCallback(async () => {
         if (!request) {
@@ -84,9 +85,9 @@ function ConsentContent() {
     const info = state.status === "ready" ? state.info : state.status === "error" ? state.info : undefined;
 
     return (
-        <div className={styles.container}>
+        <div className={styles.container} data-display={embedded ? "embedded" : undefined}>
             <div className={styles.card}>
-                <Image src="/brand-icon.png" alt="Logo" width={50} height={50} quality={75} />
+                <Image src="/brand-icon-dark.png" alt="Logo" width={50} height={50} quality={75} />
 
                 {state.status === "loading" && <p className={styles.muted} role="status">Chargement de la demande…</p>}
 

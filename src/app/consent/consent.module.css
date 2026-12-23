@@ -66,6 +66,8 @@
 
 .actions button {
     flex: 1;
+    min-height: 48px;
+    font-size: 1rem;
 }
 
 .actions button:disabled {
@@ -79,7 +81,26 @@
 }
 
 @media (max-width: 480px) {
+    .container {
+        align-items: flex-start;
+        padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+        padding: 24px 18px;
+    }
+
+    .card h1 {
+        font-size: 1.3rem;
+    }
+
     .actions {
         flex-direction: column-reverse;
     }
+}
+
+/* Mode embedded (?display=embedded) : même disposition que sur petit écran, quelle que soit la largeur. */
+.container[data-display="embedded"] {
+    align-items: flex-start;
+    padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
 }

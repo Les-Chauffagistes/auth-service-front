@@ -1,7 +1,7 @@
 // Tests du client OAuth : `npm test` (runner natif node:test, aucune dépendance).
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { createOAuthApi, createSingleFlight, formatDate, formatRelative, loginUrl } from "./oauth.ts";
+import { createOAuthApi, createSingleFlight, formatDate, formatRelative, isEmbedded, loginUrl } from "./oauth.ts";
 
 type Call = { url: string; init?: RequestInit };
 
@@ -161,6 +161,20 @@ describe("utilitaires", () => {
         // le login décode `redirect` via searchParams : aller-retour exact
         const target = "https://auth.chauffagistes-btc.fr/consent?request=a.b.c";
         assert.equal(new URL(loginUrl(target), "https://x").searchParams.get("redirect"), target);
+    });
+
+    it("loginUrl propage le mode embedded sans toucher à redirect", () => {
+        const target = "https://auth.chauffagistes-btc.fr/consent?request=a.b.c&display=embedded";
+        const url = new URL(loginUrl(target, { embedded: true }), "https://x");
+        assert.equal(url.searchParams.get("display"), "embedded");
+        assert.equal(url.searchParams.get("redirect"), target);
+        assert.equal(new URL(loginUrl(target), "https://x").searchParams.get("display"), null);
+    });
+
+    it("isEmbedded n'accepte que display=embedded", () => {
+        assert.equal(isEmbedded(new URLSearchParams("display=embedded")), true);
+        assert.equal(isEmbedded(new URLSearchParams("display=full")), false);
+        assert.equal(isEmbedded(new URLSearchParams("")), false);
     });
 
     it("formatRelative en français", () => {

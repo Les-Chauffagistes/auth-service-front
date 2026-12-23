@@ -87,11 +87,12 @@
 .auth-tab {
     position: relative;
     z-index: 1;
+    min-height: 44px;
     padding: 9px;
     border: none;
     background: none;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--secondary-white-text-color);
     transition: color 0.25s ease;
@@ -161,12 +162,13 @@
     justify-content: center;
     gap: 10px;
     width: 100%;
+    min-height: 44px;
     padding: 11px 14px;
     border-radius: 10px;
     border: 1px solid var(--input-border-color);
     background-color: var(--input-background-color);
     color: var(--foreground);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 600;
     transition: border-color 0.2s ease;
 }
@@ -192,6 +194,90 @@
     flex-direction: column;
     gap: 8px;
     animation: formReveal 0.3s ease forwards;
+}
+
+/* Bloc Lightning : bouton portefeuille d'abord, QR code ensuite */
+.ln-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.ln-open,
+.ln-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ln-open {
+    background-color: var(--orange);
+    color: var(--background);
+    transition: background-color 0.2s ease;
+}
+
+.ln-open:hover {
+    background-color: var(--darker-orange);
+}
+
+.ln-open.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.ln-open:focus-visible,
+.ln-copy:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+}
+
+.ln-copy {
+    border: 1px solid var(--input-border-color);
+    background-color: var(--input-background-color);
+    color: var(--foreground);
+}
+
+.ln-copy:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ln-qr {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ln-qr-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--secondary-white-text-color);
+}
+
+.ln-qr-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+/* Sur téléphone, le QR code ne peut pas être scanné depuis le même écran */
+@media (max-width: 700px) and (pointer: coarse) {
+    .ln-qr {
+        display: none;
+    }
 }
 
 .auth-separator {
@@ -222,18 +308,20 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--secondary-white-text-color);
 }
 
 .credentials-form input {
     width: 100%;
+    min-height: 48px;
     border: 1px solid var(--input-border-color);
     background-color: var(--input-background-color);
-    padding: 10px 14px;
+    padding: 12px 14px;
     border-radius: 10px;
-    font-size: 0.9rem;
+    /* 16px minimum : évite le zoom automatique de Safari iOS au focus */
+    font-size: 1rem;
     font-weight: 500;
     color: var(--foreground);
     outline: none;
@@ -244,15 +332,22 @@
     border-color: var(--orange);
 }
 
+/* L'outline recouvre la bordure (offset négatif) : un seul contour de 2px, sans double trait */
+.credentials-form input:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: -1px;
+}
+
 .credentials-form input:disabled {
     opacity: 0.55;
     cursor: not-allowed;
 }
 
 .credentials-form button {
-    padding: 10px;
+    min-height: 48px;
+    padding: 12px;
     border-radius: 10px;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .credentials-form button:disabled {
@@ -261,7 +356,7 @@
 }
 
 .auth-hint {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--secondary-white-text-color);
     margin: -4px 0 0;
 }
@@ -286,6 +381,8 @@
     font: inherit;
     color: var(--orange);
     font-weight: 700;
+    min-height: 44px;
+    padding: 12px 8px;
 }
 
 .auth-switch button:hover {
@@ -315,18 +412,50 @@
 @media (max-width: 700px) {
     .login-container {
         justify-content: flex-start;
-        padding: calc(24px + env(safe-area-inset-top)) 16px 32px;
+        padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
     }
 
     .login-header {
-        margin-bottom: 24px;
+        margin-bottom: 16px;
+    }
+
+    /* En-tête compact : les champs restent visibles quand le clavier est ouvert */
+    .login-header img {
+        width: 40px;
+        height: 40px;
     }
 
     .login-header h1 {
-        font-size: 1.5rem;
+        font-size: 1.35rem;
+        margin-bottom: 4px;
+    }
+
+    .login-header p {
+        font-size: 0.9rem;
     }
 
     .auth-card {
         padding: 22px 18px;
     }
+}
+
+/* Mode embedded (?display=embedded) : session d'authentification de l'app, quelle que soit la largeur
+   (tablette comprise). Contenu en haut de page, en-tête compact, marges de safe area. */
+.login-container[data-display="embedded"] {
+    justify-content: flex-start;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+.login-container[data-display="embedded"] .login-header {
+    margin-bottom: 16px;
+}
+
+.login-container[data-display="embedded"] .login-header img {
+    width: 40px;
+    height: 40px;
+}
+
+.login-container[data-display="embedded"] .login-header h1 {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
 }

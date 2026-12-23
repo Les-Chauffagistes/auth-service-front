@@ -1,7 +1,8 @@
 "use client";
 
 import {components} from '@chauffagistes/cmn';
-import {ExternalLink, QrCode} from 'lucide-react';
+import {useState} from 'react';
+import {Copy, ExternalLink, QrCode} from 'lucide-react';
 import {QRCodeSVG} from 'qrcode.react';
 import {exchangeCode} from '../api';
 import {config} from "@/lib/config";
@@ -13,6 +14,7 @@ type LightningQrCodeProps = {
 }
 
 export default function LightningQrCode({challenge, onLogin, onSignupDisabled}: Readonly<LightningQrCodeProps>) {
+    const [copied, setCopied] = useState(false)
     let lnurl: string | null = null
     if (challenge) {
         lnurl = `lightning:${challenge.lnurl}`
@@ -26,32 +28,41 @@ export default function LightningQrCode({challenge, onLogin, onSignupDisabled}: 
             exchangeCode(data.code).then(payload => onLogin(payload));
         }
     }
+    async function copyLink() {
+        if (!lnurl) return;
+        try {
+            await navigator.clipboard.writeText(lnurl.replace(/^lightning:/, ""));
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Presse-papiers indisponible (contexte non sécurisé) : l'utilisateur peut utiliser le QR code.
+        }
+    }
+
     return (
-        <div style={{
-            display: "flex",
-            flexDirection: "column",
-            width: "100%",
-            gap: "1rem"
-        }}>
-            <div style={{
-                display: "flex",
-                width: "fit-content",
-                margin: "0 auto",
-                justifyContent: "center",
-                alignItems: "center",
-                backgroundColor: "white",
-                padding: 10,
-                borderRadius: 10,
-            }}>
-                {lnurl && <QRCodeSVG value={lnurl} width="100%"/>}
-                {!lnurl && <QrCode color="var(--orange)" size={32}/>}
-            </div>
-            <a target="_blank" href={lnurl || ""}>
-                <button className="primary" style={{display: "flex", margin: "0 auto", gap: 10}}>
-                    <ExternalLink size={16}/>
-                    <p>Ouvrir</p>
-                </button>
+        <div className="ln-block">
+            {/* Action principale sur mobile : ouvrir directement le portefeuille installé. */}
+            <a
+                className={`ln-open${lnurl ? "" : " disabled"}`}
+                href={lnurl ?? undefined}
+                aria-disabled={!lnurl}
+            >
+                <ExternalLink size={18} aria-hidden="true"/>
+                Ouvrir mon portefeuille Lightning
             </a>
+            <button type="button" className="ln-copy" onClick={copyLink} disabled={!lnurl}>
+                <Copy size={16} aria-hidden="true"/>
+                <span role="status">{copied ? "Lien copié" : "Copier le lien"}</span>
+            </button>
+
+            {/* Un QR code ne se scanne pas depuis le même écran : masqué sur mobile (voir login.css). */}
+            <div className="ln-qr">
+                <p className="ln-qr-caption">Ou scannez avec un portefeuille sur un autre appareil</p>
+                <div className="ln-qr-box">
+                    {lnurl && <QRCodeSVG value={lnurl} width="100%" role="img" aria-label="QR code de connexion Lightning"/>}
+                    {!lnurl && <QrCode color="var(--orange)" size={32} aria-hidden="true"/>}
+                </div>
+            </div>
         </div>
     )
 }

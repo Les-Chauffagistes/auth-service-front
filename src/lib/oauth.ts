@@ -96,8 +96,21 @@ export function createOAuthApi(getApiUrl: () => string, fetchFn: FetchFn = (...a
 }
 
 /** URL de /login qui ramène sur `target` (URL absolue) après connexion. */
-export function loginUrl(target: string): string {
-    return `/login?redirect=${encodeURIComponent(target)}`;
+export function loginUrl(target: string, options: { embedded?: boolean } = {}): string {
+    const embedded = options.embedded ? `&${EMBEDDED_PARAM}=${EMBEDDED_VALUE}` : "";
+    return `/login?redirect=${encodeURIComponent(target)}${embedded}`;
+}
+
+/**
+ * Mode "embedded" : la page est affichée dans une session d'authentification de l'app
+ * (ASWebAuthenticationSession, Custom Tab…). Il est demandé explicitement via `?display=embedded`
+ * (ajouté par le backend / l'app), jamais deviné via le User-Agent.
+ */
+export const EMBEDDED_PARAM = "display";
+export const EMBEDDED_VALUE = "embedded";
+
+export function isEmbedded(params: { get(name: string): string | null }): boolean {
+    return params.get(EMBEDDED_PARAM) === EMBEDDED_VALUE;
 }
 
 /** Garde anti double soumission : une seule exécution à la fois. */
