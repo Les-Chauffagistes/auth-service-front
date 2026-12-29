@@ -1,0 +1,123 @@
+.zone,
+.done {
+    border: 1px solid var(--card-outline-color);
+    border-radius: 16px;
+    background-color: var(--card-background-color);
+    padding: 20px;
+}
+
+.zone {
+    margin-top: 24px;
+    border-color: color-mix(in srgb, var(--danger-color) 55%, var(--card-outline-color));
+}
+
+.zone h2 {
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.muted {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.zone button {
+    min-height: 44px;
+}
+
+.zone button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Le survol global ne doit pas faire paraître actif un bouton désactivé. */
+.zone button:global(.danger):disabled:hover {
+    background-color: unset;
+    color: var(--danger-color);
+}
+
+.zone button:global(.secondary):disabled:hover {
+    background-color: unset;
+    color: var(--orange);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.consequences {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.consequences ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+    color: var(--text-muted);
+}
+
+.form input {
+    width: 100%;
+    max-width: 320px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    background-color: var(--input-background-color);
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.error {
+    color: var(--danger-color);
+}
+
+.loginLink {
+    color: var(--orange);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.done {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+.done h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+@media (max-width: 480px) {
+    .actions {
+        flex-direction: column-reverse;
+    }
+
+    .intro button {
+        width: 100%;
+    }
+}
