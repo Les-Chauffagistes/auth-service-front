@@ -7,6 +7,7 @@ import styles from "./page.module.css";
 import { components } from "@chauffagistes/cmn";
 import { getMe, getProviders, logOut, type LinkedProviders } from "./api";
 import LinkWithSearchParams from "./components/LinkWithSearchParams";
+import DeleteAccount, { DeletionRequested } from "./components/DeleteAccount";
 import { oauthApi } from "@/lib/oauthClient";
 import { formatRelative, type Device } from "@/lib/oauth";
 
@@ -136,6 +137,7 @@ function CopyButton({ value }: Readonly<{ value: string }>) {
 
 function HomeContent() {
   const [user, setUser] = useState<Loaded<User>>(undefined);
+  const [deletionRequested, setDeletionRequested] = useState(false);
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
   const appName = searchParams.get("appname");
@@ -143,6 +145,16 @@ function HomeContent() {
   useEffect(() => {
     getMe().then(setUser).catch(() => setUser(null));
   }, []);
+
+  if (deletionRequested) {
+    return (
+        <div className={styles.page}>
+          <div className={styles.main}>
+            <DeletionRequested />
+          </div>
+        </div>
+    );
+  }
 
   return (
     <div className={styles.page}>
@@ -176,6 +188,7 @@ function HomeContent() {
               setUser(null);
             })}>Se déconnecter
             </button>
+            <DeleteAccount onDeleted={() => setDeletionRequested(true)} />
         </>}
       </div>
     </div>

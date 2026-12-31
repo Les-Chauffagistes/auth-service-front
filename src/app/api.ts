@@ -63,3 +63,22 @@ export async function getProviders(): Promise<LinkedProviders | null> {
     if (!res.ok) return null;
     return res.json();
 }
+
+export type DeleteAccountResult = "accepted" | "unauthorized" | "forbidden" | "unavailable" | "server" | "network";
+
+export async function deleteAccount(): Promise<DeleteAccountResult> {
+    let res: Response;
+    try {
+        res = await authFetch(`${config.AUTH_API_URL}/account`, { method: "DELETE" });
+    } catch {
+        return "network";
+    }
+
+    switch (res.status) {
+        case 202: return "accepted";
+        case 401: return "unauthorized";
+        case 403: return "forbidden";
+        case 503: return "unavailable";
+        default: return "server";
+    }
+}
